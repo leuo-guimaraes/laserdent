@@ -463,6 +463,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const consentimento = document.getElementById('formConsent')?.checked === true;
         if (!name || !email || !phone || !treatment || !consentimento) return;
+        if (document.getElementById('formWebsite')?.value) return;
+        const whatsappMessage = [
+            `Olá! Meu nome é ${name}. Gostaria de solicitar uma consulta na Laserdent.`,
+            `Tratamento de interesse: ${treatment}.`,
+            message ? `Mensagem: ${message}` : ''
+        ].filter(Boolean).join('\n\n');
+        const whatsappUrl = `https://wa.me/5541992513035?text=${encodeURIComponent(whatsappMessage)}`;
+        const whatsappLink = document.getElementById('formWhatsApp');
+        if (whatsappLink) { whatsappLink.href = whatsappUrl; whatsappLink.hidden = false; }
+        // Open during the visitor's click, before awaiting the existing lead registration.
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        const previousError = document.getElementById('formError');
+        if (previousError) previousError.hidden = true;
         const originalButton = submitBtn.innerHTML;
 
         // Animate button
@@ -508,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formSuccess.classList.add('active');
         } catch (error) {
             const alert = document.getElementById('formError');
-            if (alert) { alert.textContent = error.message; alert.hidden = false; }
+            if (alert) { alert.textContent = 'Não conseguimos registrar a solicitação no site. Você ainda pode enviá-la pelo WhatsApp usando o link abaixo.'; alert.hidden = false; }
         } finally { submitBtn.disabled = false; submitBtn.innerHTML = originalButton; }
     });
     } // end if form
