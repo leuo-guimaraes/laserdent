@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ].filter(Boolean).join('\n\n');
         const whatsappUrl = `https://wa.me/5541992513035?text=${encodeURIComponent(whatsappMessage)}`;
         const whatsappLink = document.getElementById('formWhatsApp');
-        if (whatsappLink) { whatsappLink.href = whatsappUrl; whatsappLink.hidden = false; }
+        if (whatsappLink) { whatsappLink.href = whatsappUrl; whatsappLink.hidden = false; whatsappLink.style.display = 'flex'; }
         // Open during the visitor's click, before awaiting the existing lead registration.
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         const previousError = document.getElementById('formError');
