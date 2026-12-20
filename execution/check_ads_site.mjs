@@ -22,6 +22,11 @@ try{for(const width of[390,1440]){const c=await browser.newContext({viewport:{wi
    await page.locator('.analytics-preferences').click();await page.getByRole('button',{name:'Recusar',exact:true}).click();const before=await page.evaluate(()=>window.dataLayer.length);await page.evaluate(()=>window.laserdentTrack('contact_click',{channel:'whatsapp',placement:'page'}));assert.equal(await page.evaluate(()=>window.dataLayer.length),before);
    await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:`.tmp/ads-audit/improved-home-${width}.png`});
   }
+  if(path==='/tratamento-de-canal'){
+   assert.equal(await page.locator('#contato .contact__wrapper').count(),1);assert.equal(await page.locator('.footer__grid').count(),1);
+   await page.locator('#formName').fill('Contato Fictício');await page.locator('#formEmail').fill('contato@example.test');await page.locator('#formPhone').fill('41923456789');await page.locator('#formTreatment').selectOption('endodontia');await page.locator('#formMessage').fill('Teste privado do formulário compartilhado');await page.locator('#formConsent').check();await page.locator('#formSubmitBtn').click();await page.waitForFunction(()=>window.fakeLeads.length===1);assert((await page.evaluate(()=>window.opened[0])).startsWith('https://wa.me/'));
+   const events=await page.evaluate(()=>window.dataLayer.filter(e=>e[0]==='event'));assert.equal(events.filter(e=>e[1]==='generate_lead').length,1);assert(!JSON.stringify(events).includes('Fictício'));assert(!JSON.stringify(events).includes('compartilhado'));
+  }
   assert.deepEqual(errors,[],path+' browser errors');assert.deepEqual(missing,[],path+' missing assets');await page.close();
  }
  await c.close();console.log(`PASS ${width}: 13 pages, clean anchors/H1/canonical, no JS errors/overflow/missing assets, mobile menu, cards/keyboard, synthetic lead persistence, consent-only events without personal data, WhatsApp handoff and Sol chat.`);
