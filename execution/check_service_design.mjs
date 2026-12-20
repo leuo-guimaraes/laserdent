@@ -10,5 +10,15 @@ try{for(const width of[390,1440])for(const path of[...servicePages.map(p=>p.slug
  const design=await p.evaluate(()=>{const h=document.querySelector('h1'),hero=document.querySelector('.landing-hero'),s=getComputedStyle(h);return{color:s.color,background:hero?getComputedStyle(hero).backgroundColor:null,fontSize:s.fontSize,overflow:document.documentElement.scrollWidth>innerWidth,buttons:[...document.querySelectorAll('.service-links a')].map(a=>({decoration:getComputedStyle(a).textDecorationLine,radius:getComputedStyle(a).borderRadius}))};});
  assert(!design.overflow,path+' horizontal overflow');if(design.background){const contrast=(Math.max(luminance(design.color),luminance(design.background))+.05)/(Math.min(luminance(design.color),luminance(design.background))+.05);assert(contrast>=7,path+' heading contrast');design.contrast=Number(contrast.toFixed(1));}
  if(path==='tratamentos'){assert.equal(await p.locator('a.treatment-card').count(),10);assert.equal(await p.locator('.section__header>.service-links').count(),0);const links=await p.locator('a.treatment-card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));assert.deepEqual(links.sort(),servicePages.map(p=>'/'+p.slug).sort());}
+ if(path!=='tratamentos'){
+  assert.equal(await p.locator('.service-story').count(),2,path+' editorial sections');
+  assert.equal(await p.locator('.service-process__list>li').count(),3,path+' care stages');
+  const photos=await p.locator('.landing-hero img,.service-photo img').evaluateAll(images=>images.map(i=>({src:i.getAttribute('src'),alt:i.alt,lazy:i.loading,width:i.getAttribute('width'),height:i.getAttribute('height')})));
+  assert.equal(photos.length,3);assert.equal(new Set(photos.map(i=>i.src)).size,3,path+' distinct photos');assert(photos.every(i=>i.alt&&i.width&&i.height));assert(photos.slice(1).every(i=>i.lazy==='lazy'));
+  for(const photo of await p.locator('.service-photo img').all()){await photo.scrollIntoViewIfNeeded();await photo.evaluate(i=>i.decode());assert(await photo.evaluate(i=>i.naturalWidth>0));}
+  await p.locator('#duvidas details').first().locator('summary').click();assert(await p.locator('#duvidas details').first().evaluate(e=>e.open));
+  for(const target of ['#sobre','#etapas','#duvidas']){await p.locator('.service-jump a[href="'+target+'"]').click();await p.waitForFunction(selector=>{const top=document.querySelector(selector).getBoundingClientRect().top;return top>=0&&top<260;},target);}
+  await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForFunction(()=>scrollY===0);
+ }
  assert.deepEqual(errors,[]);await p.screenshot({path:`.tmp/service-design/${path}-${width}.png`,fullPage:true});await p.screenshot({path:`.tmp/service-design/${path}-${width}-top.png`});results.push({path,width,...design});await c.close();
 }}finally{await browser.close();}await writeFile('.tmp/service-design/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results.map(r=>({path:r.path,width:r.width,contrast:r.contrast,overflow:r.overflow,buttons:r.buttons.length}))));
