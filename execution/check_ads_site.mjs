@@ -1,3 +1,4 @@
+import{servicePages}from'./service-pages-data.mjs';
 // Public-site checks with synthetic leads; all external services and sends are intercepted.
 import assert from 'node:assert/strict';import{createRequire}from'node:module';import{writeFile}from'node:fs/promises';
 const require=createRequire(import.meta.url),{chromium}=require('C:/Users/leona/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
@@ -5,14 +6,14 @@ const browser=await chromium.launch({channel:'chrome',headless:true});const base
 try{for(const width of[390,1440]){const c=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
  await c.addInitScript(()=>{window.fakeLeads=[];window.opened=[];window.open=url=>{window.opened.push(url);return null;};window.supabase={createClient:()=>({from:()=>({select(){return this;},eq(){return this;},order:async()=>({data:[],error:null}),insert:async()=>({error:null})}),functions:{invoke:async(name,{body})=>{window.fakeLeads.push(body);return{data:{ok:true},error:null};}}})};});
  await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin){if(u.pathname==='/api/clinic-assistant')return r.fulfill({json:{reply:'A recepção ajuda você a agendar pelo WhatsApp.',topic:'agendamento',mode:'local'}});return r.continue();}if(u.hostname==='cdn.jsdelivr.net'||u.hostname==='www.googletagmanager.com')return r.fulfill({contentType:'application/javascript',body:''});return r.abort();});
- for(const path of['/','/tratamentos','/tecnologia','/odontologia-integrativa','/tratamento-de-canal','/implantes-dentarios']){
+ for(const path of['/','/tratamentos','/tecnologia',...servicePages.map(p=>'/'+p.slug)]){
   const page=await c.newPage(),errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push(r.url());});await page.goto(base+path+(path==='/'?'?utm_source=google&utm_medium=cpc&utm_campaign=teste':''),{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1,path+' H1');assert.equal(await page.locator('link[rel=canonical]').count(),1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,path+' overflow');
   const broken=await page.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(e=>{const u=new URL(e.href);return u.origin===location.origin&&u.pathname===location.pathname&&u.hash&&!document.getElementById(u.hash.slice(1));}).map(e=>e.href));assert.deepEqual(broken,[]);
   await page.locator('.analytics-consent').waitFor({state:'attached'});
   if(await page.getByRole('button',{name:'Aceitar',exact:true}).isVisible())await page.getByRole('button',{name:'Aceitar',exact:true}).click();
   if(width===390){await page.locator('#menuToggle').click();assert(await page.locator('#mobileNavOverlay').evaluate(e=>e.classList.contains('active')));await page.locator('#menuToggle').click();}
-  if(path==='/tratamentos'){const card=page.locator('.flip-card').first();await card.scrollIntoViewIfNeeded();await card.click();assert(await card.evaluate(e=>e.classList.contains('active')));await card.press('Enter');assert(!await card.evaluate(e=>e.classList.contains('active')));}
+  if(path==='/tratamentos'){assert.equal(await page.locator('a.treatment-card').count(),10);const card=page.locator('a.treatment-card').first();await card.focus();assert(await card.evaluate(e=>e===document.activeElement));}
   if(path==='/'){
    await page.locator('#formName').fill('Pessoa Fictícia');await page.locator('#formEmail').fill('teste@example.test');await page.locator('#formPhone').fill('41923456789');await page.locator('#formTreatment').selectOption({index:1});await page.locator('#formMessage').fill('Mensagem fictícia privada');await page.locator('#formConsent').check();await page.locator('#formSubmitBtn').click();await page.waitForFunction(()=>window.fakeLeads.length===1);
    assert((await page.evaluate(()=>window.opened[0])).startsWith('https://wa.me/'));assert.equal(await page.locator('#formWhatsApp').evaluate(e=>e.tagName),'BUTTON');
@@ -23,5 +24,5 @@ try{for(const width of[390,1440]){const c=await browser.newContext({viewport:{wi
   }
   assert.deepEqual(errors,[],path+' browser errors');assert.deepEqual(missing,[],path+' missing assets');await page.close();
  }
- await c.close();console.log(`PASS ${width}: 6 pages, clean anchors/H1/canonical, no JS errors/overflow/missing assets, mobile menu, cards/keyboard, synthetic lead persistence, consent-only events without personal data, WhatsApp handoff and Sol chat.`);
+ await c.close();console.log(`PASS ${width}: 13 pages, clean anchors/H1/canonical, no JS errors/overflow/missing assets, mobile menu, cards/keyboard, synthetic lead persistence, consent-only events without personal data, WhatsApp handoff and Sol chat.`);
 }}finally{await browser.close();}
