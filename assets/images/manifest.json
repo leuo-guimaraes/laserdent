@@ -1,0 +1,128 @@
+{
+  "logosemfundo.png": {
+    "src": "assets/images/logosemfundo.webp",
+    "small": null,
+    "width": 160,
+    "height": 160
+  },
+  "Equipe  completa.jpg": {
+    "src": "assets/images/equipe-completa.webp",
+    "small": "assets/images/equipe-completa-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Consultorio 360.jpg": {
+    "src": "assets/images/consultorio-360.webp",
+    "small": "assets/images/consultorio-360-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Consultorio.jpg": {
+    "src": "assets/images/consultorio.webp",
+    "small": "assets/images/consultorio-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "IMG_7218.jpg": {
+    "src": "assets/images/img-7218.webp",
+    "small": "assets/images/img-7218-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Dr. Edson Carlos Nagib.jpg": {
+    "src": "assets/images/dr-edson-carlos-nagib.webp",
+    "small": "assets/images/dr-edson-carlos-nagib-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Dra. Claudia Cristina Meinicke.jpg": {
+    "src": "assets/images/dra-claudia-cristina-meinicke.webp",
+    "small": "assets/images/dra-claudia-cristina-meinicke-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Dra Jamille Nagic.jpg": {
+    "src": "assets/images/dra-jamille-nagic.webp",
+    "small": "assets/images/dra-jamille-nagic-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Dra. Laila Nagic.jpg": {
+    "src": "assets/images/dra-laila-nagic.webp",
+    "small": "assets/images/dra-laila-nagic-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Solange de Fátima Telma Nossol.jpg": {
+    "src": "assets/images/solange-de-fatima-telma-nossol.webp",
+    "small": "assets/images/solange-de-fatima-telma-nossol-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "recepção.jpg": {
+    "src": "assets/images/recepcao.webp",
+    "small": "assets/images/recepcao-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Imagem consultorio.jpg": {
+    "src": "assets/images/imagem-consultorio.webp",
+    "small": "assets/images/imagem-consultorio-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "cadeira paciente.jpg": {
+    "src": "assets/images/cadeira-paciente.webp",
+    "small": "assets/images/cadeira-paciente-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Logo laserdent no jaleco.jpg": {
+    "src": "assets/images/logo-laserdent-no-jaleco.webp",
+    "small": "assets/images/logo-laserdent-no-jaleco-640.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "Dr Jamile atendimento infantil.jpg": {
+    "src": "assets/images/dr-jamile-atendimento-infantil.webp",
+    "small": "assets/images/dr-jamile-atendimento-infantil-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Equipe laserdent completa.jpg": {
+    "src": "assets/images/equipe-laserdent-completa.webp",
+    "small": "assets/images/equipe-laserdent-completa-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "sistema de ozonioterapia.jpg": {
+    "src": "assets/images/sistema-de-ozonioterapia.webp",
+    "small": "assets/images/sistema-de-ozonioterapia-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "IMG_7285.jpg": {
+    "src": "assets/images/img-7285.webp",
+    "small": "assets/images/img-7285-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Limpeza com airflow controlada por fluorescência.jpeg": {
+    "src": "assets/images/limpeza-com-airflow-controlada-por-fluorescencia.webp",
+    "small": "assets/images/limpeza-com-airflow-controlada-por-fluorescencia-640.webp",
+    "width": 640,
+    "height": 480
+  },
+  "sistema de ozonioterapia 2.jpg": {
+    "src": "assets/images/sistema-de-ozonioterapia-2.webp",
+    "small": "assets/images/sistema-de-ozonioterapia-2-640.webp",
+    "width": 1280,
+    "height": 853
+  },
+  "Camera.jpg": {
+    "src": "assets/images/camera.webp",
+    "small": "assets/images/camera-640.webp",
+    "width": 1280,
+    "height": 853
+  }
+}

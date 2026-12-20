@@ -5,17 +5,19 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <meta content="Explore as especialidades da Clínica LASERdent: laserterapia, limpeza airflow por fluorescência, ozonioterapia, odontologia integrativa, implantes e muito mais." name="description"/>
     <title>Especialidades | Clínica LASERdent</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-    <link href="styles.css" rel="stylesheet"/>
-</head>
+    <link rel="stylesheet" href="/assets/site/styles.css">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<script src="/assets/site/site-tracking.js" defer></script>
+<link rel="canonical" href="https://www.laserdent.com.br/tratamentos">
+<meta property="og:image" content="https://www.laserdent.com.br/assets/images/equipe-completa.webp">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin></head>
 <body>
 
 <header class="header header--scrolled" id="header">
     <div class="header__container">
         <a class="header__logo" href="/">
-            <img alt="Clínica LASERdent" class="header__logo-img" src="Fotos/logosemfundo.png"/>
+            <img alt="Clínica LASERdent" class="header__logo-img" src="/assets/images/logosemfundo.webp" width="160" height="160" decoding="async">
         </a>
         <nav class="header__nav" id="mainNav">
             <a class="nav-link" href="/">Início</a>
@@ -23,9 +25,9 @@
             <a class="nav-link active" href="/tratamentos">Tratamentos</a>
             <a class="nav-link" href="/tecnologia">Tecnologia</a>
             <a class="nav-link" href="/#depoimentos">Depoimentos</a>
-            <a class="nav-link" href="#contato">Contato</a>
+            <a class="nav-link" href="/#contato">Contato</a>
         </nav>
-        <a class="header__cta btn btn--primary" href="#contato">
+        <a class="header__cta btn btn--primary" href="/#contato">
             <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
                 <rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
                 <line x1="16" x2="16" y1="2" y2="6"></line>
@@ -50,8 +52,8 @@
         <a class="mobile-nav__link" href="/tratamentos">Tratamentos</a>
         <a class="mobile-nav__link" href="/tecnologia">Tecnologia</a>
         <a class="mobile-nav__link" href="/#depoimentos">Depoimentos</a>
-        <a class="mobile-nav__link" href="#contato">Contato</a>
-        <a class="btn btn--primary mobile-nav__cta" href="#contato">Agendar Consulta</a>
+        <a class="mobile-nav__link" href="/#contato">Contato</a>
+        <a class="btn btn--primary mobile-nav__cta" href="/#contato">Agendar Consulta</a>
     </nav>
 </div>
 
@@ -59,7 +61,7 @@
     <div class="container">
         <div class="section__header reveal-up">
             <span class="section__tag section__tag--light">Especialidades</span>
-            <h2 class="section__title section__title--light">Onde o <span class="text-gradient">Sentimento</span> encontra a <span class="text-gradient">Razão</span></h2>
+            <h1 class="section__title section__title--light">Tratamentos odontológicos em <span class="text-gradient">São José dos Pinhais</span></h1><nav class="service-links" aria-label="Tratamentos em destaque"><a href="/odontologia-integrativa">Odontologia integrativa</a><a href="/tratamento-de-canal">Tratamento de canal</a><a href="/implantes-dentarios">Implantes dentários</a></nav><p class="service-location">Atendimento em São José dos Pinhais, para Curitiba e Região Metropolitana.</p>
             <p class="section__desc section__desc--light">Nossos tratamentos são desenhados para integrar tecnologia laser e biotecnologia de ponta com um olhar humanizado e biológico.</p>
         </div>
 
@@ -149,7 +151,7 @@
                     <!-- BACK -->
                     <div class="flip-card-back">
                         <h3 class="flip-card-back__title">Limpeza Airflow por Fluorescência</h3>
-                        <p class="flip-card-back__desc">Higienização revolucionária onde a luz de fluorescência revela com precisão bacteriana o biofilme dental invisível a olho nu. O sistema EMS Airflow remove 100% da placa com jato morno e suave, garantindo limpeza guiada sem agredir o esmalte.</p>
+                        <p class="flip-card-back__desc">Higienização revolucionária onde a luz de fluorescência revela com precisão bacteriana o biofilme dental invisível a olho nu. O sistema EMS Airflow auxilia na remoção do biofilme com jato morno, em uma limpeza guiada e planejada pelo profissional.</p>
                         <div class="flip-card-back__badges">
                             <span class="flip-badge">Biofilme Guiado</span><span class="flip-badge">Luz Fluorescente</span><span class="flip-badge">Zero Dor</span>
                         </div>
@@ -193,7 +195,7 @@
                     <!-- BACK -->
                     <div class="flip-card-back">
                         <h3 class="flip-card-back__title">Melhora do Ronco</h3>
-                        <p class="flip-card-back__desc">Tratamento inovador e indolor que utiliza laser para fortalecer os tecidos do palato. Reduz significativamente a apneia e melhora a qualidade do seu sono.</p>
+                        <p class="flip-card-back__desc">O uso de laser para ronco depende de avaliação odontológica e da indicação individual. A investigação da apneia requer acompanhamento profissional.</p>
                         <div class="flip-card-back__badges">
                             <span class="flip-badge">Sono de Qualidade</span><span class="flip-badge">Sem Cirurgia</span>
                         </div>
@@ -285,7 +287,7 @@
                     <!-- BACK -->
                     <div class="flip-card-back">
                         <h3 class="flip-card-back__title">Estética & Lifting</h3>
-                        <p class="flip-card-back__desc">Harmonização facial realçando sua beleza natural. O laser estimula o seu próprio colágeno de dentro para fora, garantindo rejuvenescimento sutil e elegante.</p>
+                        <p class="flip-card-back__desc">Harmonização facial realçando sua beleza natural. O laser estimula o seu próprio colágeno de dentro para fora, com indicação e resultados que dependem da avaliação individual.</p>
                         <div class="flip-card-back__badges">
                             <span class="flip-badge">Lifting sem Cortes</span><span class="flip-badge">Beleza Natural</span>
                         </div>
@@ -308,7 +310,7 @@
         <div class="footer__grid">
             <div class="footer__brand">
                 <a class="header__logo" href="/">
-                    <img alt="Clínica LASERdent" class="header__logo-img footer__logo-img" src="Fotos/logosemfundo.png" />
+                    <img alt="Clínica LASERdent" class="header__logo-img footer__logo-img" src="/assets/images/logosemfundo.webp" width="160" height="160" decoding="async">
                 </a>
                 <p class="footer__about">Especialistas em odontologia avançada com laser, oferecendo tratamentos de ponta para toda a família.</p>
                 <div class="footer__social">
@@ -327,7 +329,7 @@
                 <a href="/tratamentos">Tratamentos</a>
                 <a href="/tecnologia">Tecnologia</a>
                 <a href="/#depoimentos">Depoimentos</a>
-                <a href="#contato">Contato</a>
+                <a href="/#contato">Contato</a>
             </div>
 
             <div class="footer__links">
@@ -384,6 +386,6 @@
     </a>
 </div>
 
-<script src="script.js"></script>
+<script src="/assets/site/script.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,17 @@
 # Atendimento virtual Laserdent
 
+## Site e campanhas — 19/12/2026
+
+O visual, as fotografias e a Sol foram preservados. `assets/images` contém as versões otimizadas, incluindo WebP animado; originais em `Fotos` permanecem intactos. Fontes Outfit e Inter são servidas localmente, com licenças OFL em `assets/fonts`. `site-performance.css` complementa o estilo original e `service-pages.css` atende as três páginas de tratamento. O início da animação de fundo depende de interação; conteúdo principal não espera animações para aparecer.
+
+Arquivos publicados compactados ficam em `assets/site`. Para reconstruir, instalar as ferramentas locais com `npm install --prefix .tmp/asset-tools --no-save --package-lock=false sharp@0.34.5 esbuild@0.25.12` e executar `node execution/build_site_assets.mjs`. A base de estilos usa `HEAD:styles.css` para não publicar acidentalmente alterações locais preexistentes. `node execution/optimize_site_assets.mjs` regenera imagens pelo manifesto, preservando os originais. As páginas específicas podem ser reconstruídas com `node execution/create_service_pages.mjs` e depois o build.
+
+`site-tracking.js` registra `contact_click` (WhatsApp ou telefone) e `generate_lead` somente após o consentimento de análise e, no segundo caso, a persistência bem-sucedida do formulário. Os eventos não incluem nome, telefone, texto da mensagem ou URL personalizada do WhatsApp. Abrir WhatsApp é intenção de contato, não consulta confirmada. O botão de retomada do formulário é um botão em vez de um link com dados pessoais para evitar captura automática da URL por medição de cliques.
+
+Os anúncios ainda exigem configuração na conta Google Ads: vincular o GA4, selecionar/importar os eventos apropriados e validar atribuição e conversões reais. Não há identificador de conversão Google Ads inventado ou verba/campanha ativada pelo site. Consentimento de análise não concede consentimento de publicidade. UTMs de campanha são preservadas para atribuição quando a análise é autorizada; consultas de URL arbitrárias ficam excluídas dos eventos.
+
+`execution/check_ads_site.mjs` valida as seis páginas em celular/computador com serviços externos e leads fictícios interceptados. A prévia deve estar acessível em `AUDIT_BASE` (padrão `http://127.0.0.1:4175`). Não usar formulários reais como teste. Os relatórios Lighthouse ficam em `.tmp/ads-audit` e não são publicados. Avaliação de CRO/responsável e qualquer informação profissional adicional depende de confirmação da clínica; nenhum número ou credencial foi inventado.
+
 O balão público carrega `clinic-assistant.js` pelo script compartilhado do site e substitui o botão flutuante de WhatsApp. O WhatsApp continua disponível dentro da janela. A autorização para iniciar a conversa é específica do assistente e não depende da escolha de cookies de análise.
 
 O endpoint `api/clinic-assistant.js` usa somente a base pública em `server/clinic-assistant.js`. A IA classifica o assunto e o servidor devolve uma resposta dessa base, sem exibir texto livre gerado pelo modelo. Informações da equipe devem ser atualizadas na base quando mudarem. Não há consulta a pacientes, prontuários ou agenda, nem confirmação automática de consulta.

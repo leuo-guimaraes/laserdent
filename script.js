@@ -5,10 +5,10 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const analytics = document.createElement('script');
-    analytics.src = '/analytics-consent.js';
+    analytics.src = '/assets/site/analytics-consent.js';
     document.head.append(analytics);
     const assistant = document.createElement('script');
-    assistant.src = '/clinic-assistant.js';
+    assistant.src = '/assets/site/clinic-assistant.js';
     document.head.append(assistant);
 });
 
@@ -23,17 +23,23 @@ document.addEventListener('DOMContentLoaded', () => {
     handleScroll();
 
 
-    // ── HERO SLIDESHOW ──
+    // Start secondary hero images only after interaction, preserving the first paint.
     const heroSlides = document.querySelectorAll('.hero__slide');
-    if (heroSlides.length > 1) {
-        let currentHeroSlide = 0;
-        setInterval(() => {
-            heroSlides[currentHeroSlide].classList.remove('active');
-            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
-            heroSlides[currentHeroSlide].classList.add('active');
-        }, 5000);
+    if (heroSlides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let currentHeroSlide = 0, started = false;
+        const startSlides = () => {
+            if (started) return; started = true;
+            setInterval(() => {
+                if (document.hidden || window.scrollY > innerHeight) return;
+                const next = (currentHeroSlide + 1) % heroSlides.length;
+                const slide = heroSlides[next];
+                if (slide.dataset.background) { slide.style.backgroundImage = 'url("' + slide.dataset.background + '")'; delete slide.dataset.background; }
+                heroSlides[currentHeroSlide].classList.remove('active');
+                slide.classList.add('active'); currentHeroSlide = next;
+            }, 8000);
+        };
+        ['pointerdown','keydown','scroll'].forEach(event => window.addEventListener(event,startSlides,{once:true,passive:true}));
     }
-
 
     // ── MOBILE MENU TOGGLE ──
     const menuToggle = document.getElementById('menuToggle');
@@ -107,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── HERO CANVAS PARTICLE EFFECT ──
     const canvas = document.getElementById('heroCanvas');
+    if (canvas && matchMedia('(min-width: 761px) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = canvas.getContext('2d');
     let particles = [];
     let animationId;
@@ -149,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function initParticles() {
-        const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 12000));
+        const count = Math.min(30, Math.floor((canvas.width * canvas.height) / 12000));
         particles = Array.from({ length: count }, () => new Particle());
     }
     initParticles();
@@ -194,6 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
         heroObserver.observe(heroSection);
     }
 
+
+    } // Optional hero canvas; internal pages continue normally.
 
     // ── SECURITY: HTML ESCAPE FUNCTION ──
     // Prevents XSS by sanitizing any user-generated content before DOM insertion
@@ -265,6 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     track.appendChild(card);
 
                     const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Ver depoimento ' + (i + 1));
                     dot.classList.add('testimonials__dot');
                     if (i === 0) dot.classList.add('active');
                     dot.addEventListener('click', () => goToSlide(i));
@@ -451,6 +462,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let leadSubmissionId = crypto.randomUUID();
+    let currentWhatsAppUrl = '';
+    document.getElementById('formWhatsApp')?.addEventListener('click', () => {
+        if (!currentWhatsAppUrl) return;
+        window.laserdentTrack?.('contact_click',{channel:'whatsapp',placement:'form_fallback'});
+        window.open(currentWhatsAppUrl,'_blank','noopener,noreferrer');
+    });
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -471,8 +488,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ].filter(Boolean).join('\n\n');
         const whatsappUrl = `https://wa.me/5541992513035?text=${encodeURIComponent(whatsappMessage)}`;
         const whatsappLink = document.getElementById('formWhatsApp');
-        if (whatsappLink) { whatsappLink.href = whatsappUrl; whatsappLink.hidden = false; whatsappLink.style.display = 'flex'; }
+        currentWhatsAppUrl = whatsappUrl;
+        if (whatsappLink) { whatsappLink.hidden = false; whatsappLink.style.display = 'flex'; }
         // Open during the visitor's click, before awaiting the existing lead registration.
+        window.laserdentTrack?.('contact_click',{channel:'whatsapp',placement:'contact_form'});
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         const previousError = document.getElementById('formError');
         if (previousError) previousError.hidden = true;
@@ -516,6 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 try { message = (await error.context.json()).error || message; } catch {}
                 throw new Error(message);
             }
+            window.laserdentTrack?.('generate_lead',{method:'website_form'});
             leadSubmissionId = crypto.randomUUID();
             form.style.display = 'none';
             formSuccess.classList.add('active');
@@ -691,7 +711,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── FADING HERO TEXT ──
     const fadingText = document.getElementById('fadingText');
-    if (fadingText) {
+    if (fadingText && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const beginFading = () => {
         const words = ['Laserterapia', 'Ozonioterapia'];
         let wordIdx = 0;
         setInterval(() => {
@@ -702,6 +723,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 fadingText.style.opacity = '1';
             }, 500);
         }, 3000);
+        };
+        window.addEventListener('pointerdown',beginFading,{once:true});
     }
 
     // ── SMOOTH SCROLL (POLYFILL) ──
@@ -747,6 +770,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── FLIP CARDS (MOBILE INTERACTION) ──
     const flipCards = document.querySelectorAll('.flip-card');
     flipCards.forEach(card => {
+        card.setAttribute('tabindex','0');
+        card.setAttribute('role','button');
+        card.setAttribute('aria-label','Detalhes: ' + (card.querySelector('h3')?.textContent || 'tratamento'));
+        card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); } });
         card.addEventListener('click', () => {
             // No mobile, remove a classe active dos outros cards para focar em um
             flipCards.forEach(other => {

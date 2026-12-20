@@ -9,9 +9,9 @@
     root.id = 'clinic-assistant';
     root.innerHTML = `
         <p class="clinic-assistant-greeting" role="status">Olá! Sou a Sol, assistente de IA da Laserdent.</p>
-        <button class="clinic-assistant-launcher" type="button" aria-label="Conversar com Sol, assistente de IA da Laserdent" aria-controls="clinic-assistant-panel" aria-expanded="false"><img src="/Fotos/sol-ola.png" alt="" width="96" height="96"></button>
+        <button class="clinic-assistant-launcher" type="button" aria-label="Conversar com Sol, assistente de IA da Laserdent" aria-controls="clinic-assistant-panel" aria-expanded="false"><img src="/assets/images/sol.webp" alt="" width="96" height="96"></button>
         <section class="clinic-assistant-panel" id="clinic-assistant-panel" aria-label="Atendimento virtual da Laserdent" hidden>
-            <header><img class="clinic-assistant-avatar" src="/Fotos/sol-ola.png" alt="" width="44" height="44"><div><strong>Sol</strong><small>Assistente de IA · Laserdent</small></div><button class="clinic-assistant-clear" type="button" data-action="clear" aria-label="Iniciar nova conversa" title="Nova conversa">↺</button><button type="button" data-action="close" aria-label="Fechar atendimento">×</button></header>
+            <header><img class="clinic-assistant-avatar" src="/assets/images/sol.webp" alt="" width="44" height="44"><div><strong>Sol</strong><small>Assistente de IA · Laserdent</small></div><button class="clinic-assistant-clear" type="button" data-action="clear" aria-label="Iniciar nova conversa" title="Nova conversa">↺</button><button type="button" data-action="close" aria-label="Fechar atendimento">×</button></header>
             <div class="clinic-assistant-start"><p>Olá, sou a Sol! ☀️ Estou aqui para tirar suas dúvidas sobre a Laserdent, apresentar nossos dentistas e explicar os procedimentos em termos gerais. Quer agendar? Eu ajudo você a falar com a recepção pelo WhatsApp.</p>
                 <p>Para cuidar da sua privacidade, faça perguntas gerais e evite compartilhar dados pessoais, sintomas ou exames.</p>
                 <p>Ao iniciar nosso chat, essas mensagens ficarão disponíveis enquanto esta página estiver aberta.</p>
@@ -41,9 +41,10 @@
     const avatar = launcher.querySelector('img');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updateAvatarMotion = () => {
-        avatar.src = reducedMotion.matches ? '/Fotos/sol-ola.png' : '/Fotos/sol-acenando.gif';
+        avatar.src = reducedMotion.matches ? '/assets/images/sol.webp' : '/assets/images/sol-acenando.webp';
     };
-    updateAvatarMotion();
+    if (document.readyState === 'complete') setTimeout(updateAvatarMotion,1500);
+    else window.addEventListener('load',()=>setTimeout(updateAvatarMotion,1500),{once:true});
     reducedMotion.addEventListener('change', updateAvatarMotion);
     if (avatar.complete) scheduleGreeting();
     else {

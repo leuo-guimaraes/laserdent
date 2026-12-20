@@ -24,73 +24,20 @@
     <meta property="og:title" content="Dentista Biológico e Integrativo em Curitiba e Região | LASERdent" />
     <meta property="og:description" content="Odontologia biológica e integrativa em São José dos Pinhais, com atendimento a pacientes de Curitiba e Região Metropolitana. Conheça a LASERdent." />
     <meta property="og:url" content="https://www.laserdent.com.br/" />
-    <link rel="icon" type="image/png" href="Fotos/logosemfundo.png">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-
-    <link href="styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/site/styles.css">
 
     <!-- JSON-LD Schema Markup -->
 
-    <script type="application/ld+json">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","@id":"https://www.laserdent.com.br/#clinica","name":"Clínica LASERdent","url":"https://www.laserdent.com.br/","telephone":"+55-41-3282-3035","image":"https://www.laserdent.com.br/assets/images/equipe-completa.webp","logo":"https://www.laserdent.com.br/assets/images/logosemfundo.webp","address":{"@type":"PostalAddress","streetAddress":"Rua Tenente Djalma Dutra, 576 - Centro","addressLocality":"São José dos Pinhais","addressRegion":"PR","addressCountry":"BR"},"openingHours":["Mo-Fr 09:00-18:00"],"areaServed":["São José dos Pinhais","Curitiba","Região Metropolitana de Curitiba"],"sameAs":["https://www.instagram.com/laserdentodontologia/"]}</script>
 
-    {
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-      "@context": "https://schema.org",
-
-      "@type": "Dentist",
-
-      "name": "Clínica LASERdent",
-
-      "url": "https://www.laserdent.com.br/",
-
-      "telephone": "+55-41-3282-3035",
-
-      "image": "https://laserdent.com.br/Fotos/Consultorio%20360.jpg",
-
-      "description": "Odontologia biológica e integrativa em São José dos Pinhais, com atendimento a pacientes de Curitiba e Região Metropolitana.",
-      "areaServed": [
-        { "@type": "City", "name": "São José dos Pinhais" },
-        { "@type": "City", "name": "Curitiba" },
-        { "@type": "AdministrativeArea", "name": "Região Metropolitana de Curitiba" }
-      ],
-
-      "address": {
-
-        "@type": "PostalAddress",
-        "streetAddress": "Rua Tenente Djalma Dutra, 576 - Centro",
-
-        "addressLocality": "São José dos Pinhais",
-
-        "addressRegion": "PR",
-
-        "addressCountry": "BR"
-
-      },
-
-      "openingHours": ["Mo-Fr 09:00-18:00"],
-
-      "aggregateRating": {
-
-        "@type": "AggregateRating",
-
-        "ratingValue": "4.9",
-
-        "reviewCount": "200"
-
-      }
-
-    }
-
-    </script>
-
-</head>
+<script src="/assets/site/site-tracking.js" defer></script>
+<meta property="og:image" content="https://www.laserdent.com.br/assets/images/equipe-completa.webp">
+<link rel="preload" as="image" href="/assets/images/equipe-completa.webp" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin></head>
 
 <body>
 
@@ -106,7 +53,7 @@
 
             <a class="header__logo" href="#hero">
 
-                <img alt="Clínica LASERdent" class="header__logo-img" src="Fotos/logosemfundo.png" />
+                <img alt="Clínica LASERdent" class="header__logo-img" src="/assets/images/logosemfundo.webp" width="160" height="160" decoding="async">
 
             </a>
 
@@ -195,21 +142,21 @@
 
         <div class="hero__bg">
 
-            <div class="hero__slide active" style="background-image: url('Fotos/Equipe  completa.jpg')"></div>
+            <div class="hero__slide active" style="background-image: url('/assets/images/equipe-completa.webp')"></div>
 
 
 
-            <div class="hero__slide" style="background-image: url('Fotos/Consultorio 360.jpg')"></div>
+            <div class="hero__slide" data-background="/assets/images/consultorio-360.webp"></div>
 
-            <div class="hero__slide" style="background-image: url('Fotos/Consultorio.jpg')"></div>
+            <div class="hero__slide" data-background="/assets/images/consultorio.webp"></div>
 
-            <div class="hero__slide" style="background-image: url('Fotos/IMG_7218.jpg')"></div>
+            <div class="hero__slide" data-background="/assets/images/img-7218.webp"></div>
 
             <div class="hero__overlay"></div>
 
         </div>
 
-        <div class="hero__content">
+        <div class="hero__content"><p class="hero__location">Odontologia em São José dos Pinhais</p>
 
             <h1 class="hero__title">
 
@@ -219,8 +166,7 @@
 
             </h1>
 
-            <p class="hero__subtitle">Transformando vidas através do Sentipensar: unindo o sentimento à razão para um
-                cuidado integral do seu sorriso.</p>
+            <p class="hero__subtitle">Cuidado individualizado com tecnologia e acolhimento. Recebemos pacientes de Curitiba e Região Metropolitana.</p>
 
             <div class="hero__actions" style="justify-content: center;">
 
@@ -300,8 +246,7 @@
                         <h3 class="feature-square-card__title">Tecnologia Avançada</h3>
 
                         <p class="feature-square-card__desc">Equipamentos de última geração: lasers de alta e baixa
-                            potência, ozonioterapia, piezocirurgia e microscopia para tratamentos precisos, indolores e
-                            com rápida recuperação.</p>
+                            potência, ozonioterapia, piezocirurgia e microscopia para tratamentos planejados para cada paciente, com atenção ao conforto e à preservação dos tecidos.</p>
 
                     </div>
 
@@ -365,8 +310,8 @@
 
                 <div class="about__image reveal-left">
 
-                    <img src="Fotos/Dr. Edson Carlos Nagib.jpg" alt="Dr. Edson Carlos Nagib"
-                        style="width: 100%; height: 500px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lg);" />
+                    <img src="/assets/images/dr-edson-carlos-nagib.webp" alt="Dr. Edson Carlos Nagib"
+                        style="width: 100%; height: 500px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lg);" width="1280" height="1920" decoding="async" srcset="/assets/images/dr-edson-carlos-nagib-640.webp 640w, /assets/images/dr-edson-carlos-nagib.webp 1280w" sizes="(max-width: 760px) 100vw, 600px" loading="lazy">
 
                 </div>
 
@@ -417,7 +362,7 @@
 
                         <div class="team__card-img">
 
-                            <img alt="Dr. Edson Carlos Nagib" loading="lazy" src="Fotos/Dr. Edson Carlos Nagib.jpg" />
+                            <img alt="Dr. Edson Carlos Nagib" loading="lazy" src="/assets/images/dr-edson-carlos-nagib.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/dr-edson-carlos-nagib-640.webp 640w, /assets/images/dr-edson-carlos-nagib.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                         </div>
 
@@ -440,7 +385,7 @@
                         <div class="team__card-img">
 
                             <img alt="Dra. Claudia Cristina Meinicke" loading="lazy"
-                                src="Fotos/Dra. Claudia Cristina Meinicke.jpg" />
+                                src="/assets/images/dra-claudia-cristina-meinicke.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/dra-claudia-cristina-meinicke-640.webp 640w, /assets/images/dra-claudia-cristina-meinicke.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                         </div>
 
@@ -462,7 +407,7 @@
 
                         <div class="team__card-img">
 
-                            <img alt="Dra. Jamille Nagib" loading="lazy" src="Fotos/Dra Jamille Nagic.jpg" />
+                            <img alt="Dra. Jamille Nagib" loading="lazy" src="/assets/images/dra-jamille-nagic.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/dra-jamille-nagic-640.webp 640w, /assets/images/dra-jamille-nagic.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                         </div>
 
@@ -484,7 +429,7 @@
 
                         <div class="team__card-img">
 
-                            <img alt="Dra. Laila Nagib" loading="lazy" src="Fotos/Dra. Laila Nagic.jpg" />
+                            <img alt="Dra. Laila Nagib" loading="lazy" src="/assets/images/dra-laila-nagic.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/dra-laila-nagic-640.webp 640w, /assets/images/dra-laila-nagic.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                         </div>
 
@@ -507,7 +452,7 @@
                         <div class="team__card-img">
 
                             <img alt="Solange de Fátima Telma Nossol" loading="lazy"
-                                src="Fotos/Solange de Fátima Telma Nossol.jpg" />
+                                src="/assets/images/solange-de-fatima-telma-nossol.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/solange-de-fatima-telma-nossol-640.webp 640w, /assets/images/solange-de-fatima-telma-nossol.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                         </div>
 
@@ -558,9 +503,9 @@
 
         <div class="gallery__grid reveal-up">
 
-            <div class="gallery__item gallery__item--tall" data-lightbox="Fotos/Consultorio 360.jpg">
+            <div class="gallery__item gallery__item--tall" data-lightbox="/assets/images/consultorio-360.webp">
 
-                <img alt="Consultório 360° LASERdent" loading="lazy" src="Fotos/Consultorio 360.jpg" />
+                <img alt="Consultório 360° LASERdent" loading="lazy" src="/assets/images/consultorio-360.webp" width="1280" height="853" decoding="async" srcset="/assets/images/consultorio-360-640.webp 640w, /assets/images/consultorio-360.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                 <div class="gallery__overlay">
 
@@ -577,9 +522,9 @@
 
             </div>
 
-            <div class="gallery__item" data-lightbox="Fotos/recepção.jpg">
+            <div class="gallery__item" data-lightbox="/assets/images/recepcao.webp">
 
-                <img alt="Recepção LASERdent" loading="lazy" src="Fotos/recepção.jpg" />
+                <img alt="Recepção LASERdent" loading="lazy" src="/assets/images/recepcao.webp" width="1280" height="853" decoding="async" srcset="/assets/images/recepcao-640.webp 640w, /assets/images/recepcao.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                 <div class="gallery__overlay">
 
@@ -596,9 +541,9 @@
 
             </div>
 
-            <div class="gallery__item" data-lightbox="Fotos/Imagem consultorio.jpg">
+            <div class="gallery__item" data-lightbox="/assets/images/imagem-consultorio.webp">
 
-                <img alt="Consultório Equipado" loading="lazy" src="Fotos/Imagem consultorio.jpg" />
+                <img alt="Consultório Equipado" loading="lazy" src="/assets/images/imagem-consultorio.webp" width="1280" height="853" decoding="async" srcset="/assets/images/imagem-consultorio-640.webp 640w, /assets/images/imagem-consultorio.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                 <div class="gallery__overlay">
 
@@ -617,9 +562,9 @@
 
 
 
-            <div class="gallery__item" data-lightbox="Fotos/cadeira paciente.jpg">
+            <div class="gallery__item" data-lightbox="/assets/images/cadeira-paciente.webp">
 
-                <img alt="Cadeira Odontológica" loading="lazy" src="Fotos/cadeira paciente.jpg" />
+                <img alt="Cadeira Odontológica" loading="lazy" src="/assets/images/cadeira-paciente.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/cadeira-paciente-640.webp 640w, /assets/images/cadeira-paciente.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                 <div class="gallery__overlay">
 
@@ -636,9 +581,9 @@
 
             </div>
 
-            <div class="gallery__item" data-lightbox="Fotos/Logo laserdent no jaleco.jpg">
+            <div class="gallery__item" data-lightbox="/assets/images/logo-laserdent-no-jaleco.webp">
 
-                <img alt="Logo LASERdent no Jaleco" loading="lazy" src="Fotos/Logo laserdent no jaleco.jpg" />
+                <img alt="Logo LASERdent no Jaleco" loading="lazy" src="/assets/images/logo-laserdent-no-jaleco.webp" width="1280" height="1920" decoding="async" srcset="/assets/images/logo-laserdent-no-jaleco-640.webp 640w, /assets/images/logo-laserdent-no-jaleco.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
                 <div class="gallery__overlay">
 
@@ -677,7 +622,7 @@
 
         <div class="kids-banner__bg">
 
-            <img alt="Atendimento Infantil LASERdent" loading="lazy" src="Fotos/Dr Jamile atendimento infantil.jpg" />
+            <img alt="Atendimento Infantil LASERdent" loading="lazy" src="/assets/images/dr-jamile-atendimento-infantil.webp" width="1280" height="853" decoding="async" srcset="/assets/images/dr-jamile-atendimento-infantil-640.webp 640w, /assets/images/dr-jamile-atendimento-infantil.webp 1280w" sizes="(max-width: 760px) 100vw, 600px">
 
             <div class="kids-banner__overlay"></div>
 
@@ -744,8 +689,7 @@
 
                 <h2 class="section__title">O que nossos <span class="text-gradient">Pacientes</span> dizem</h2>
 
-                <p class="section__desc">Milhares de vidas transformadas através de uma odontologia humana, tecnológica
-                    e sem dor.</p>
+                <p class="section__desc">Experiências de pacientes que receberam nosso cuidado.</p>
 
             </div>
 
@@ -1172,7 +1116,7 @@
                         </p>
 
                     </div>
-                    <a id="formWhatsApp" class="btn btn--primary btn--full" href="https://wa.me/5541992513035" target="_blank" rel="noopener noreferrer" hidden style="margin-top:16px;display:none">Abrir mensagem no WhatsApp</a>
+                    <button type="button" id="formWhatsApp" class="btn btn--primary btn--full" hidden style="margin-top:16px;display:none">Abrir mensagem no WhatsApp</button>
 
                 </div>
 
@@ -1231,7 +1175,7 @@
                     <a class="header__logo" href="#hero">
 
                         <img alt="Clínica LASERdent" class="header__logo-img footer__logo-img"
-                            src="Fotos/logosemfundo.png" />
+                            src="/assets/images/logosemfundo.webp" width="160" height="160" decoding="async">
 
                     </a>
 
@@ -1280,7 +1224,7 @@
 
                 <div class="footer__links">
 
-                    <h4>Tratamentos</h4>
+                    <h4>Tratamentos</h4><nav class="service-links" aria-label="Tratamentos em destaque"><a href="/odontologia-integrativa">Odontologia integrativa</a><a href="/tratamento-de-canal">Tratamento de canal</a><a href="/implantes-dentarios">Implantes dentários</a></nav>
 
                     <a href="/tratamentos">Endodontia</a>
 
@@ -1383,9 +1327,9 @@
     </div>
 
     <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=2"></script>
-    <script src="script.js?v=3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.3" defer></script>
+    <script src="/supabase-config.js?v=2" defer></script>
+    <script src="/assets/site/script.js" defer></script>
 
 </body>
 

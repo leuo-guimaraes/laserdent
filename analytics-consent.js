@@ -6,6 +6,7 @@
     const preferenceKey = 'laserdent_analytics_consent_v1';
     const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
     let started = false;
+    window.laserdentAnalyticsConsent = 'unknown';
 
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
@@ -17,7 +18,7 @@
     banner.setAttribute('aria-label', 'Preferências de cookies');
     banner.innerHTML = `<div class="analytics-consent-copy">
         <strong><span aria-hidden="true">🍪</span> Aviso de cookies</strong>
-        <p>Usamos cookies de análise para entender as visitas e melhorar sua experiência.
+        <p>Usamos cookies de análise para entender as visitas e os contatos pelo site.
         A escolha é sua. <a href="/cookies">Saiba mais na política de cookies.</a></p></div>
         <div class="analytics-consent-actions"><button type="button" data-choice="denied">Recusar</button>
         <button type="button" data-choice="granted">Aceitar</button></div>`;
@@ -49,6 +50,7 @@
     }
 
     function startAnalytics() {
+        window.laserdentAnalyticsConsent = 'granted';
         window[`ga-disable-${measurementId}`] = false;
         if (started) {
             window.gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -63,12 +65,23 @@
         });
         window.gtag('consent', 'update', { analytics_storage: 'granted' });
         window.gtag('js', new Date());
+        // Campaign attribution uses only campaign fields; form values and arbitrary URL queries stay excluded.
+        let campaign = {};
+        try {
+            const params = new URLSearchParams(location.search);
+            const current = Object.fromEntries(['utm_source','utm_medium','utm_campaign'].map(k=>[k,(params.get(k)||'').slice(0,200)]));
+            if(Object.values(current).some(Boolean))sessionStorage.setItem('laserdent_campaign',JSON.stringify(current));
+            campaign = JSON.parse(sessionStorage.getItem('laserdent_campaign')||'{}');
+        } catch { /* Consent and page views work without session storage. */ }
         window.gtag('config', measurementId, {
             send_page_view: false,
             page_location: cleanUrl(location.href),
             page_referrer: cleanUrl(document.referrer),
             allow_google_signals: false,
             allow_ad_personalization_signals: false,
+            ...(campaign.utm_source&&{campaign_source:campaign.utm_source}),
+            ...(campaign.utm_medium&&{campaign_medium:campaign.utm_medium}),
+            ...(campaign.utm_campaign&&{campaign_name:campaign.utm_campaign}),
         });
         window.gtag('event', 'page_view', {
             send_to: measurementId,
@@ -97,6 +110,7 @@
     }
 
     function choose(choice) {
+        window.laserdentAnalyticsConsent = choice;
         try {
             localStorage.setItem(preferenceKey, JSON.stringify({ choice, expires: Date.now() + preferenceLifetime }));
         } catch { /* The choice still applies to this page when storage is blocked. */ }
@@ -116,6 +130,7 @@
     window.addEventListener('storage', event => {
         if (event.key !== preferenceKey && event.key !== null) return;
         const choice = readPreference();
+        window.laserdentAnalyticsConsent = choice || 'unknown';
         if (choice === 'granted') startAnalytics();
         else {
             window[`ga-disable-${measurementId}`] = true;
@@ -125,6 +140,7 @@
         banner.hidden = choice !== null;
     });
     const choice = readPreference();
+    window.laserdentAnalyticsConsent = choice || 'unknown';
     banner.hidden = choice !== null;
     if (choice === 'granted') startAnalytics();
 })();
