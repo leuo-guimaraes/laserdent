@@ -6,7 +6,7 @@ await mkdir('assets/site',{recursive:true});
 const base=execFileSync('git',['show','HEAD:styles.css'],{encoding:'utf8'});
 const css=base.replaceAll("url('Fotos/recepção.jpg')","url('/assets/images/recepcao.webp')")+'\n'+await readFile('site-performance.css','utf8');
 await writeFile('assets/site/styles.css',(await transform(css,{loader:'css',minify:true})).code);
-for(const file of ['script.js','analytics-consent.js','clinic-assistant.js','site-tracking.js'])await writeFile('assets/site/'+file,(await transform(await readFile(file,'utf8'),{loader:'js',minify:true,target:'es2020'})).code);
+for(const file of ['script.js','reviews.js','analytics-consent.js','clinic-assistant.js','site-tracking.js'])await writeFile('assets/site/'+file,(await transform(await readFile(file,'utf8'),{loader:'js',minify:true,target:'es2020'})).code);
 for(const file of ['index.html','tratamentos.html','tecnologia.html',...servicePages.map(p=>p.slug+'.html')]){
  let html=await readFile(file,'utf8');html=html.replace(/<link[^>]*href="\/?styles\.css"[^>]*>/,'<link rel="stylesheet" href="/assets/site/styles.css">').replace(/<link[^>]*href="\/site-performance\.css"[^>]*>/,'');
  html=html.replaceAll('src="/script.js?v=ads1"','src="/assets/site/script.js"').replaceAll('src="/site-tracking.js"','src="/assets/site/site-tracking.js"');
